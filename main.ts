@@ -10,7 +10,11 @@ const botDir = process.env.MAKEFUN_BOT_DIR ?? ".";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 
 const raw = readFileSync(join(botDir, "POSTS.json"), "utf8");
-const posts: unknown = JSON.parse(raw);
+const document: unknown = JSON.parse(raw);
+const posts: unknown =
+  typeof document === "object" && document !== null && !Array.isArray(document)
+    ? (document as { posts?: unknown }).posts
+    : undefined;
 
 if (!Array.isArray(posts) || posts.length < 1 || posts.length > 4) {
   throw new Error("POSTS.json must name between one and four posts");
